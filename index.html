@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Clip Editor</title>
+</head>
+<body>
+<header>
+  <h1>Clip Editor</h1>
+  <button id="install" hidden>Install</button>
+  <button id="open" class="primary">Open video</button>
+  <input id="file" type="file" accept="video/*" hidden>
+</header>
+
+<p id="empty">Open a video from your phone to trim it, change speed, add filters or text, then export.</p>
+
+<main id="editor" hidden>
+  <canvas id="cv"></canvas>
+  <div class="row">
+    <button id="play" class="primary">Play / Pause</button>
+    <span id="info"></span>
+  </div>
+  <input id="tp" type="range" min="0" max="1" step="0.01" value="0" aria-label="Playhead">
+
+  <section>
+    <h2>Trim</h2>
+    <label>Start <input id="ts" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <label>End <input id="te" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <div class="row"><button id="setS">Start = now</button><button id="setE">End = now</button></div>
+  </section>
+
+  <section>
+    <h2>Look</h2>
+    <label>Brightness <input id="fb" type="range" min="50" max="150" value="100"></label>
+    <label>Contrast <input id="fc" type="range" min="50" max="150" value="100"></label>
+    <label>Saturation <input id="fs" type="range" min="0" max="200" value="100"></label>
+    <label>Style
+      <select id="fp"><option value="">None</option><option value="grayscale(1)">Black &amp; white</option><option value="sepia(.8)">Sepia</option><option value="invert(1)">Invert</option><option value="blur(2px)">Soft blur</option></select>
+    </label>
+  </section>
+
+  <section>
+    <h2>Text</h2>
+    <input id="txt" type="text" placeholder="Caption (optional)">
+    <div class="row">
+      <select id="tpos"><option value="bot">Bottom</option><option value="mid">Middle</option><option value="top">Top</option></select>
+      <input id="tcol" type="color" value="#ffffff" aria-label="Text color">
+    </div>
+    <label>Size <input id="tsize" type="range" min="3" max="15" value="7"></label>
+  </section>
+
+  <section>
+    <h2>Export</h2>
+    <div class="row">
+      <label>Speed <select id="speed"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+      <label>Size <select id="res"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option><option value="99999">Original</option></select></label>
+    </div>
+    <label class="check"><input id="mute" type="checkbox"> Mute audio</label>
+    <button id="exp" class="primary wide">Export video</button>
+    <p class="hint">Export plays the clip in real time. Keep the screen on and this tab open.</p>
+    <progress id="prog" value="0" max="1" hidden></progress>
+  </section>
+
+  <section id="result" hidden>
+    <h2>Result</h2>
+    <video id="out" controls playsinline></video>
+    <div class="row"><a id="dl" class="btn primary">Download</a><button id="share" hidden>Share</button></div>
+  </section>
+</main>
+
+<video id="v" playsinline preload="auto" hidden></video>
+<script src="app.js"></script>
+</body>
+</html>
